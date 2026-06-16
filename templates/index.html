@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Crypto Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 Cryptocurrency Price Tracker</h1>
+<div class="card">
+    <h2>Total Coins: {{ total_rows }}</h2>
+</div>
+<p>Real-time cryptocurrency market dashboard</p>
+<input type="text" id="searchInput"
+placeholder="Search Coin..."
+onkeyup="searchCoin()">
+<a href="/download">
+    <button>Download CSV</button>
+</a>
+<table>
+
+<tr>
+    <th>Name</th>
+    <th>Price</th>
+    <th>24h Change</th>
+    <th>Market Cap</th>
+</tr>
+
+{% for coin in crypto %}
+
+<tr>
+    <td>{{ coin["Name"] }}</td>
+    <td>{{ coin["Price"] }}</td>
+    <td>{{ coin["24h Change"] }}</td>
+    <td>{{ coin["Market Cap"] }}</td>
+</tr>
+
+{% endfor %}
+<script>
+function searchCoin() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("table tr");
+
+    rows.forEach((row, index) => {
+        if(index === 0) return;
+
+        let text = row.innerText.toLowerCase();
+
+        row.style.display =
+        text.includes(input) ? "" : "none";
+    });
+}
+</script>
+</table>
+
+</div>
+
+</body>
+</html>
